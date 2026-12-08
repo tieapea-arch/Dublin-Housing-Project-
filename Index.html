@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dublin Housing Support Navigator</title>
+<main>
+<h1>Dublin Housing Support Navigator</h1>
+<p>Pick a question to find a starting point. This demo does not determine eligibility or collect personal information.</p>
+<label for="topic">What do you need help with?</label>
+<select id="topic">
+<option value="">Choose a question</option>
+<option value="social">Where do I start with social housing?</option>
+<option value="rent">Where can I learn about help with rent?</option>
+<option value="homeless">Where can I find homelessness support?</option>
+</select>
+<section aria-live="polite">
+<p id="answer"></p>
+<a id="source" hidden></a>
+</section>
+</main>
+<script>
+const topics = {
+  social: ['Start with the housing information from your local authority. If you live in the Dublin City Council area, look for its social housing information and application guidance.', 'https://www.dublincity.ie/', 'Dublin City Council'],
+  rent: ['Start by reading about the Housing Assistance Payment (HAP) and Rent Supplement. They are different supports; check the current rules before applying.', 'https://www.citizensinformation.ie/', 'Citizens Information — search for HAP or Rent Supplement'],
+  homeless: ['If you are homeless or at risk of losing your home in Dublin, check the Dublin Region Homeless Executive for current contact details and access to services.', 'https://www.homelessdublin.ie/', 'Dublin Region Homeless Executive']
+};
+const topic = document.querySelector('#topic');
+const answer = document.querySelector('#answer');
+const source = document.querySelector('#source');
+topic.addEventListener('change', () => {
+  const result = topics[topic.value];
+  answer.textContent = result ? result[0] : '';
+  source.hidden = !result;
+  if (result) {
+    source.href = result[1];
+    source.textContent = result[2];
+  }
+});
+</script>
+</html>
